@@ -9,9 +9,7 @@ var thread = new Thread(() =>
 
     using var host = builder.Build();
 
-    Application.SetHighDpiMode(HighDpiMode.SystemAware);
-    Application.EnableVisualStyles();
-    Application.SetCompatibleTextRenderingDefault(false);
+    ApplicationConfiguration.Initialize();
 
     Application.Run(host.Services.GetRequiredService<MainForm>());
 });

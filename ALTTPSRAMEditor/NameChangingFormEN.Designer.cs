@@ -28,86 +28,86 @@ namespace ALTTPSRAMEditor
         /// </summary>
         private void InitializeComponent()
         {
-            this.kbdENCharA = new System.Windows.Forms.PictureBox();
-            this.kbdENCharB = new System.Windows.Forms.PictureBox();
-            this.pictureENNameChar0 = new System.Windows.Forms.PictureBox();
-            this.pictureENNameChar1 = new System.Windows.Forms.PictureBox();
-            this.pictureENNameChar2 = new System.Windows.Forms.PictureBox();
-            this.pictureENNameChar3 = new System.Windows.Forms.PictureBox();
-            this.pictureENNameChar4 = new System.Windows.Forms.PictureBox();
-            this.pictureENNameChar5 = new System.Windows.Forms.PictureBox();
-            this.pictureENCharHeart = new System.Windows.Forms.PictureBox();
-            this.kbdENCharC = new System.Windows.Forms.PictureBox();
-            this.kbdENCharD = new System.Windows.Forms.PictureBox();
-            this.kbdENCharE = new System.Windows.Forms.PictureBox();
-            this.kbdENCharF = new System.Windows.Forms.PictureBox();
-            this.kbdENCharG = new System.Windows.Forms.PictureBox();
-            this.kbdENCharH = new System.Windows.Forms.PictureBox();
-            this.kbdENCharI = new System.Windows.Forms.PictureBox();
-            this.kbdENCharJ = new System.Windows.Forms.PictureBox();
-            this.kbdENCharK = new System.Windows.Forms.PictureBox();
-            this.kbdENCharL = new System.Windows.Forms.PictureBox();
-            this.kbdENCharM = new System.Windows.Forms.PictureBox();
-            this.kbdENCharN = new System.Windows.Forms.PictureBox();
-            this.kbdENCharO = new System.Windows.Forms.PictureBox();
-            this.kbdENCharP = new System.Windows.Forms.PictureBox();
-            this.kbdENCharQ = new System.Windows.Forms.PictureBox();
-            this.kbdENCharR = new System.Windows.Forms.PictureBox();
-            this.kbdENCharS = new System.Windows.Forms.PictureBox();
-            this.kbdENCharT = new System.Windows.Forms.PictureBox();
-            this.kbdENCharU = new System.Windows.Forms.PictureBox();
-            this.kbdENCharV = new System.Windows.Forms.PictureBox();
-            this.kbdENCharW = new System.Windows.Forms.PictureBox();
-            this.kbdENCharX = new System.Windows.Forms.PictureBox();
-            this.kbdENCharY = new System.Windows.Forms.PictureBox();
-            this.kbdENCharZ = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallA = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallB = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallK = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallU = new System.Windows.Forms.PictureBox();
-            this.kbdENChar0 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar5 = new System.Windows.Forms.PictureBox();
-            this.kbdENCharExclamation = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallC = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallD = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallE = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallF = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallG = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallH = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallI = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallJ = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallL = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallM = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallN = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallO = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallP = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallQ = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallR = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallS = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallT = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallV = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallW = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallX = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallY = new System.Windows.Forms.PictureBox();
-            this.kbdENCharSmallZ = new System.Windows.Forms.PictureBox();
-            this.kbdENChar1 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar2 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar3 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar4 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar6 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar7 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar8 = new System.Windows.Forms.PictureBox();
-            this.kbdENChar9 = new System.Windows.Forms.PictureBox();
-            this.kbdENCharQuestion = new System.Windows.Forms.PictureBox();
-            this.kbdENCharParenthaseesLeft = new System.Windows.Forms.PictureBox();
-            this.kbdENCharParenthaseesRight = new System.Windows.Forms.PictureBox();
-            this.kbdENMoveLeft = new System.Windows.Forms.PictureBox();
-            this.kbdENMoveRight = new System.Windows.Forms.PictureBox();
-            this.kbdENEnd = new System.Windows.Forms.PictureBox();
-            this.kbdENCharHyphen = new System.Windows.Forms.PictureBox();
-            this.kbdENCharPeriod = new System.Windows.Forms.PictureBox();
-            this.kbdENCharComma = new System.Windows.Forms.PictureBox();
-            this.kbdENSpace = new System.Windows.Forms.PictureBox();
+            this.kbdENCharA = new PixelArtPictureBox();
+            this.kbdENCharB = new PixelArtPictureBox();
+            this.pictureENNameChar0 = new PixelArtPictureBox();
+            this.pictureENNameChar1 = new PixelArtPictureBox();
+            this.pictureENNameChar2 = new PixelArtPictureBox();
+            this.pictureENNameChar3 = new PixelArtPictureBox();
+            this.pictureENNameChar4 = new PixelArtPictureBox();
+            this.pictureENNameChar5 = new PixelArtPictureBox();
+            this.pictureENCharHeart = new PixelArtPictureBox();
+            this.kbdENCharC = new PixelArtPictureBox();
+            this.kbdENCharD = new PixelArtPictureBox();
+            this.kbdENCharE = new PixelArtPictureBox();
+            this.kbdENCharF = new PixelArtPictureBox();
+            this.kbdENCharG = new PixelArtPictureBox();
+            this.kbdENCharH = new PixelArtPictureBox();
+            this.kbdENCharI = new PixelArtPictureBox();
+            this.kbdENCharJ = new PixelArtPictureBox();
+            this.kbdENCharK = new PixelArtPictureBox();
+            this.kbdENCharL = new PixelArtPictureBox();
+            this.kbdENCharM = new PixelArtPictureBox();
+            this.kbdENCharN = new PixelArtPictureBox();
+            this.kbdENCharO = new PixelArtPictureBox();
+            this.kbdENCharP = new PixelArtPictureBox();
+            this.kbdENCharQ = new PixelArtPictureBox();
+            this.kbdENCharR = new PixelArtPictureBox();
+            this.kbdENCharS = new PixelArtPictureBox();
+            this.kbdENCharT = new PixelArtPictureBox();
+            this.kbdENCharU = new PixelArtPictureBox();
+            this.kbdENCharV = new PixelArtPictureBox();
+            this.kbdENCharW = new PixelArtPictureBox();
+            this.kbdENCharX = new PixelArtPictureBox();
+            this.kbdENCharY = new PixelArtPictureBox();
+            this.kbdENCharZ = new PixelArtPictureBox();
+            this.kbdENCharSmallA = new PixelArtPictureBox();
+            this.kbdENCharSmallB = new PixelArtPictureBox();
+            this.kbdENCharSmallK = new PixelArtPictureBox();
+            this.kbdENCharSmallU = new PixelArtPictureBox();
+            this.kbdENChar0 = new PixelArtPictureBox();
+            this.kbdENChar5 = new PixelArtPictureBox();
+            this.kbdENCharExclamation = new PixelArtPictureBox();
+            this.kbdENCharSmallC = new PixelArtPictureBox();
+            this.kbdENCharSmallD = new PixelArtPictureBox();
+            this.kbdENCharSmallE = new PixelArtPictureBox();
+            this.kbdENCharSmallF = new PixelArtPictureBox();
+            this.kbdENCharSmallG = new PixelArtPictureBox();
+            this.kbdENCharSmallH = new PixelArtPictureBox();
+            this.kbdENCharSmallI = new PixelArtPictureBox();
+            this.kbdENCharSmallJ = new PixelArtPictureBox();
+            this.kbdENCharSmallL = new PixelArtPictureBox();
+            this.kbdENCharSmallM = new PixelArtPictureBox();
+            this.kbdENCharSmallN = new PixelArtPictureBox();
+            this.kbdENCharSmallO = new PixelArtPictureBox();
+            this.kbdENCharSmallP = new PixelArtPictureBox();
+            this.kbdENCharSmallQ = new PixelArtPictureBox();
+            this.kbdENCharSmallR = new PixelArtPictureBox();
+            this.kbdENCharSmallS = new PixelArtPictureBox();
+            this.kbdENCharSmallT = new PixelArtPictureBox();
+            this.kbdENCharSmallV = new PixelArtPictureBox();
+            this.kbdENCharSmallW = new PixelArtPictureBox();
+            this.kbdENCharSmallX = new PixelArtPictureBox();
+            this.kbdENCharSmallY = new PixelArtPictureBox();
+            this.kbdENCharSmallZ = new PixelArtPictureBox();
+            this.kbdENChar1 = new PixelArtPictureBox();
+            this.kbdENChar2 = new PixelArtPictureBox();
+            this.kbdENChar3 = new PixelArtPictureBox();
+            this.kbdENChar4 = new PixelArtPictureBox();
+            this.kbdENChar6 = new PixelArtPictureBox();
+            this.kbdENChar7 = new PixelArtPictureBox();
+            this.kbdENChar8 = new PixelArtPictureBox();
+            this.kbdENChar9 = new PixelArtPictureBox();
+            this.kbdENCharQuestion = new PixelArtPictureBox();
+            this.kbdENCharParenthaseesLeft = new PixelArtPictureBox();
+            this.kbdENCharParenthaseesRight = new PixelArtPictureBox();
+            this.kbdENMoveLeft = new PixelArtPictureBox();
+            this.kbdENMoveRight = new PixelArtPictureBox();
+            this.kbdENEnd = new PixelArtPictureBox();
+            this.kbdENCharHyphen = new PixelArtPictureBox();
+            this.kbdENCharPeriod = new PixelArtPictureBox();
+            this.kbdENCharComma = new PixelArtPictureBox();
+            this.kbdENSpace = new PixelArtPictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.kbdENCharA)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.kbdENCharB)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureENNameChar0)).BeginInit();
@@ -198,7 +198,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharA.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharA.TabIndex = 0;
             this.kbdENCharA.TabStop = false;
-                        this.kbdENCharA.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharA.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharB
@@ -209,7 +208,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharB.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharB.TabIndex = 1;
             this.kbdENCharB.TabStop = false;
-                        this.kbdENCharB.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharB.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // pictureENNameChar0
@@ -220,7 +218,6 @@ namespace ALTTPSRAMEditor
             this.pictureENNameChar0.Size = new System.Drawing.Size(16, 32);
             this.pictureENNameChar0.TabIndex = 2;
             this.pictureENNameChar0.TabStop = false;
-                        this.pictureENNameChar0.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             // 
             // pictureENNameChar1
             // 
@@ -230,7 +227,6 @@ namespace ALTTPSRAMEditor
             this.pictureENNameChar1.Size = new System.Drawing.Size(16, 32);
             this.pictureENNameChar1.TabIndex = 3;
             this.pictureENNameChar1.TabStop = false;
-                        this.pictureENNameChar1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             // 
             // pictureENNameChar2
             // 
@@ -240,7 +236,6 @@ namespace ALTTPSRAMEditor
             this.pictureENNameChar2.Size = new System.Drawing.Size(16, 32);
             this.pictureENNameChar2.TabIndex = 4;
             this.pictureENNameChar2.TabStop = false;
-                        this.pictureENNameChar2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             // 
             // pictureENNameChar3
             // 
@@ -250,7 +245,6 @@ namespace ALTTPSRAMEditor
             this.pictureENNameChar3.Size = new System.Drawing.Size(16, 32);
             this.pictureENNameChar3.TabIndex = 5;
             this.pictureENNameChar3.TabStop = false;
-                        this.pictureENNameChar3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             // 
             // pictureENNameChar4
             // 
@@ -260,7 +254,6 @@ namespace ALTTPSRAMEditor
             this.pictureENNameChar4.Size = new System.Drawing.Size(16, 32);
             this.pictureENNameChar4.TabIndex = 6;
             this.pictureENNameChar4.TabStop = false;
-                        this.pictureENNameChar4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             // 
             // pictureENNameChar5
             // 
@@ -270,7 +263,6 @@ namespace ALTTPSRAMEditor
             this.pictureENNameChar5.Size = new System.Drawing.Size(16, 32);
             this.pictureENNameChar5.TabIndex = 7;
             this.pictureENNameChar5.TabStop = false;
-                        this.pictureENNameChar5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             // 
             // pictureENCharHeart
             // 
@@ -280,7 +272,6 @@ namespace ALTTPSRAMEditor
             this.pictureENCharHeart.Size = new System.Drawing.Size(16, 16);
             this.pictureENCharHeart.TabIndex = 8;
             this.pictureENCharHeart.TabStop = false;
-                        this.pictureENCharHeart.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             // 
             // kbdENCharC
             // 
@@ -290,7 +281,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharC.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharC.TabIndex = 9;
             this.kbdENCharC.TabStop = false;
-                        this.kbdENCharC.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharC.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharD
@@ -301,7 +291,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharD.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharD.TabIndex = 10;
             this.kbdENCharD.TabStop = false;
-                        this.kbdENCharD.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharD.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharE
@@ -312,7 +301,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharE.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharE.TabIndex = 11;
             this.kbdENCharE.TabStop = false;
-                        this.kbdENCharE.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharE.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharF
@@ -323,7 +311,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharF.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharF.TabIndex = 12;
             this.kbdENCharF.TabStop = false;
-                        this.kbdENCharF.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharF.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharG
@@ -334,7 +321,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharG.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharG.TabIndex = 13;
             this.kbdENCharG.TabStop = false;
-                        this.kbdENCharG.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharG.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharH
@@ -345,7 +331,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharH.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharH.TabIndex = 14;
             this.kbdENCharH.TabStop = false;
-                        this.kbdENCharH.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharH.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharI
@@ -356,7 +341,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharI.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharI.TabIndex = 15;
             this.kbdENCharI.TabStop = false;
-                        this.kbdENCharI.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharI.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharJ
@@ -367,7 +351,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharJ.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharJ.TabIndex = 16;
             this.kbdENCharJ.TabStop = false;
-                        this.kbdENCharJ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharJ.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharK
@@ -378,7 +361,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharK.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharK.TabIndex = 17;
             this.kbdENCharK.TabStop = false;
-                        this.kbdENCharK.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharK.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharL
@@ -389,7 +371,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharL.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharL.TabIndex = 18;
             this.kbdENCharL.TabStop = false;
-                        this.kbdENCharL.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharL.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharM
@@ -400,7 +381,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharM.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharM.TabIndex = 19;
             this.kbdENCharM.TabStop = false;
-                        this.kbdENCharM.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharM.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharN
@@ -411,7 +391,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharN.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharN.TabIndex = 20;
             this.kbdENCharN.TabStop = false;
-                        this.kbdENCharN.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharN.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharO
@@ -422,7 +401,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharO.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharO.TabIndex = 21;
             this.kbdENCharO.TabStop = false;
-                        this.kbdENCharO.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharO.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharP
@@ -433,7 +411,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharP.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharP.TabIndex = 22;
             this.kbdENCharP.TabStop = false;
-                        this.kbdENCharP.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharP.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharQ
@@ -444,7 +421,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharQ.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharQ.TabIndex = 23;
             this.kbdENCharQ.TabStop = false;
-                        this.kbdENCharQ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharQ.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharR
@@ -455,7 +431,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharR.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharR.TabIndex = 24;
             this.kbdENCharR.TabStop = false;
-                        this.kbdENCharR.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharR.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharS
@@ -466,7 +441,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharS.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharS.TabIndex = 25;
             this.kbdENCharS.TabStop = false;
-                        this.kbdENCharS.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharS.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharT
@@ -477,7 +451,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharT.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharT.TabIndex = 26;
             this.kbdENCharT.TabStop = false;
-                        this.kbdENCharT.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharT.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharU
@@ -488,7 +461,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharU.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharU.TabIndex = 27;
             this.kbdENCharU.TabStop = false;
-                        this.kbdENCharU.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharU.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharV
@@ -499,7 +471,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharV.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharV.TabIndex = 28;
             this.kbdENCharV.TabStop = false;
-                        this.kbdENCharV.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharV.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharW
@@ -510,7 +481,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharW.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharW.TabIndex = 29;
             this.kbdENCharW.TabStop = false;
-                        this.kbdENCharW.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharW.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharX
@@ -521,7 +491,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharX.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharX.TabIndex = 30;
             this.kbdENCharX.TabStop = false;
-                        this.kbdENCharX.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharX.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharY
@@ -532,7 +501,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharY.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharY.TabIndex = 31;
             this.kbdENCharY.TabStop = false;
-                        this.kbdENCharY.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharY.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharZ
@@ -543,7 +511,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharZ.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharZ.TabIndex = 32;
             this.kbdENCharZ.TabStop = false;
-                        this.kbdENCharZ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharZ.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallA
@@ -554,7 +521,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallA.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallA.TabIndex = 33;
             this.kbdENCharSmallA.TabStop = false;
-                        this.kbdENCharSmallA.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallA.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallB
@@ -565,7 +531,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallB.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallB.TabIndex = 34;
             this.kbdENCharSmallB.TabStop = false;
-                        this.kbdENCharSmallB.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallB.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallK
@@ -576,7 +541,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallK.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallK.TabIndex = 35;
             this.kbdENCharSmallK.TabStop = false;
-                        this.kbdENCharSmallK.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallK.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallU
@@ -587,7 +551,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallU.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallU.TabIndex = 36;
             this.kbdENCharSmallU.TabStop = false;
-                        this.kbdENCharSmallU.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallU.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar0
@@ -598,7 +561,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar0.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar0.TabIndex = 37;
             this.kbdENChar0.TabStop = false;
-                        this.kbdENChar0.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar0.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar5
@@ -609,7 +571,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar5.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar5.TabIndex = 38;
             this.kbdENChar5.TabStop = false;
-                        this.kbdENChar5.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar5.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharExclamation
@@ -620,7 +581,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharExclamation.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharExclamation.TabIndex = 39;
             this.kbdENCharExclamation.TabStop = false;
-                        this.kbdENCharExclamation.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharExclamation.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallC
@@ -631,7 +591,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallC.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallC.TabIndex = 40;
             this.kbdENCharSmallC.TabStop = false;
-                        this.kbdENCharSmallC.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallC.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallD
@@ -642,7 +601,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallD.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallD.TabIndex = 41;
             this.kbdENCharSmallD.TabStop = false;
-                        this.kbdENCharSmallD.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallD.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallE
@@ -653,7 +611,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallE.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallE.TabIndex = 42;
             this.kbdENCharSmallE.TabStop = false;
-                        this.kbdENCharSmallE.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallE.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallF
@@ -664,7 +621,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallF.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallF.TabIndex = 43;
             this.kbdENCharSmallF.TabStop = false;
-                        this.kbdENCharSmallF.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallF.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallG
@@ -675,7 +631,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallG.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallG.TabIndex = 44;
             this.kbdENCharSmallG.TabStop = false;
-                        this.kbdENCharSmallG.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallG.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallH
@@ -686,7 +641,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallH.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallH.TabIndex = 45;
             this.kbdENCharSmallH.TabStop = false;
-                        this.kbdENCharSmallH.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallH.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallI
@@ -697,7 +651,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallI.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallI.TabIndex = 46;
             this.kbdENCharSmallI.TabStop = false;
-                        this.kbdENCharSmallI.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallI.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallJ
@@ -708,7 +661,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallJ.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallJ.TabIndex = 47;
             this.kbdENCharSmallJ.TabStop = false;
-                        this.kbdENCharSmallJ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallJ.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallL
@@ -719,7 +671,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallL.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallL.TabIndex = 48;
             this.kbdENCharSmallL.TabStop = false;
-                        this.kbdENCharSmallL.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallL.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallM
@@ -730,7 +681,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallM.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallM.TabIndex = 49;
             this.kbdENCharSmallM.TabStop = false;
-                        this.kbdENCharSmallM.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallM.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallN
@@ -741,7 +691,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallN.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallN.TabIndex = 50;
             this.kbdENCharSmallN.TabStop = false;
-                        this.kbdENCharSmallN.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallN.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallO
@@ -752,7 +701,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallO.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallO.TabIndex = 51;
             this.kbdENCharSmallO.TabStop = false;
-                        this.kbdENCharSmallO.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallO.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallP
@@ -763,7 +711,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallP.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallP.TabIndex = 52;
             this.kbdENCharSmallP.TabStop = false;
-                        this.kbdENCharSmallP.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallP.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallQ
@@ -774,7 +721,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallQ.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallQ.TabIndex = 53;
             this.kbdENCharSmallQ.TabStop = false;
-                        this.kbdENCharSmallQ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallQ.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallR
@@ -785,7 +731,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallR.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallR.TabIndex = 54;
             this.kbdENCharSmallR.TabStop = false;
-                        this.kbdENCharSmallR.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallR.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallS
@@ -796,7 +741,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallS.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallS.TabIndex = 55;
             this.kbdENCharSmallS.TabStop = false;
-                        this.kbdENCharSmallS.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallS.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallT
@@ -807,7 +751,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallT.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallT.TabIndex = 56;
             this.kbdENCharSmallT.TabStop = false;
-                        this.kbdENCharSmallT.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallT.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallV
@@ -818,7 +761,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallV.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallV.TabIndex = 57;
             this.kbdENCharSmallV.TabStop = false;
-                        this.kbdENCharSmallV.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallV.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallW
@@ -829,7 +771,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallW.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallW.TabIndex = 58;
             this.kbdENCharSmallW.TabStop = false;
-                        this.kbdENCharSmallW.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallW.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallX
@@ -840,7 +781,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallX.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallX.TabIndex = 59;
             this.kbdENCharSmallX.TabStop = false;
-                        this.kbdENCharSmallX.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallX.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallY
@@ -851,7 +791,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallY.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallY.TabIndex = 60;
             this.kbdENCharSmallY.TabStop = false;
-                        this.kbdENCharSmallY.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallY.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharSmallZ
@@ -862,7 +801,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharSmallZ.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharSmallZ.TabIndex = 61;
             this.kbdENCharSmallZ.TabStop = false;
-                        this.kbdENCharSmallZ.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharSmallZ.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar1
@@ -873,7 +811,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar1.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar1.TabIndex = 62;
             this.kbdENChar1.TabStop = false;
-                        this.kbdENChar1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar1.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar2
@@ -884,7 +821,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar2.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar2.TabIndex = 63;
             this.kbdENChar2.TabStop = false;
-                        this.kbdENChar2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar2.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar3
@@ -895,7 +831,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar3.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar3.TabIndex = 64;
             this.kbdENChar3.TabStop = false;
-                        this.kbdENChar3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar3.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar4
@@ -906,7 +841,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar4.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar4.TabIndex = 65;
             this.kbdENChar4.TabStop = false;
-                        this.kbdENChar4.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar4.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar6
@@ -917,7 +851,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar6.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar6.TabIndex = 66;
             this.kbdENChar6.TabStop = false;
-                        this.kbdENChar6.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar6.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar7
@@ -928,7 +861,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar7.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar7.TabIndex = 67;
             this.kbdENChar7.TabStop = false;
-                        this.kbdENChar7.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar7.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar8
@@ -939,7 +871,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar8.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar8.TabIndex = 68;
             this.kbdENChar8.TabStop = false;
-                        this.kbdENChar8.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar8.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENChar9
@@ -950,7 +881,6 @@ namespace ALTTPSRAMEditor
             this.kbdENChar9.Size = new System.Drawing.Size(32, 32);
             this.kbdENChar9.TabIndex = 69;
             this.kbdENChar9.TabStop = false;
-                        this.kbdENChar9.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENChar9.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharQuestion
@@ -961,7 +891,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharQuestion.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharQuestion.TabIndex = 70;
             this.kbdENCharQuestion.TabStop = false;
-                        this.kbdENCharQuestion.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharQuestion.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharParenthaseesLeft
@@ -972,7 +901,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharParenthaseesLeft.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharParenthaseesLeft.TabIndex = 71;
             this.kbdENCharParenthaseesLeft.TabStop = false;
-                        this.kbdENCharParenthaseesLeft.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharParenthaseesLeft.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharParenthaseesRight
@@ -983,7 +911,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharParenthaseesRight.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharParenthaseesRight.TabIndex = 72;
             this.kbdENCharParenthaseesRight.TabStop = false;
-                        this.kbdENCharParenthaseesRight.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharParenthaseesRight.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENMoveLeft
@@ -994,7 +921,6 @@ namespace ALTTPSRAMEditor
             this.kbdENMoveLeft.Size = new System.Drawing.Size(32, 32);
             this.kbdENMoveLeft.TabIndex = 73;
             this.kbdENMoveLeft.TabStop = false;
-                        this.kbdENMoveLeft.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENMoveLeft.Click += new System.EventHandler(this.kbdEnMoveLeft_Click);
             // 
             // kbdENMoveRight
@@ -1005,7 +931,6 @@ namespace ALTTPSRAMEditor
             this.kbdENMoveRight.Size = new System.Drawing.Size(32, 32);
             this.kbdENMoveRight.TabIndex = 74;
             this.kbdENMoveRight.TabStop = false;
-                        this.kbdENMoveRight.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENMoveRight.Click += new System.EventHandler(this.kbdEnMoveRight_Click);
             // 
             // kbdENEnd
@@ -1017,7 +942,6 @@ namespace ALTTPSRAMEditor
             this.kbdENEnd.Size = new System.Drawing.Size(52, 40);
             this.kbdENEnd.TabIndex = 75;
             this.kbdENEnd.TabStop = false;
-                        this.kbdENEnd.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENEnd.Click += new System.EventHandler(this.kbdEnEnd_Click);
             // 
             // kbdENCharHyphen
@@ -1028,7 +952,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharHyphen.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharHyphen.TabIndex = 76;
             this.kbdENCharHyphen.TabStop = false;
-                        this.kbdENCharHyphen.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharHyphen.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharPeriod
@@ -1039,7 +962,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharPeriod.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharPeriod.TabIndex = 77;
             this.kbdENCharPeriod.TabStop = false;
-                        this.kbdENCharPeriod.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharPeriod.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENCharComma
@@ -1050,7 +972,6 @@ namespace ALTTPSRAMEditor
             this.kbdENCharComma.Size = new System.Drawing.Size(32, 32);
             this.kbdENCharComma.TabIndex = 78;
             this.kbdENCharComma.TabStop = false;
-                        this.kbdENCharComma.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENCharComma.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // kbdENSpace
@@ -1062,16 +983,14 @@ namespace ALTTPSRAMEditor
             this.kbdENSpace.Size = new System.Drawing.Size(84, 40);
             this.kbdENSpace.TabIndex = 79;
             this.kbdENSpace.TabStop = false;
-                        this.kbdENSpace.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
             this.kbdENSpace.Click += new System.EventHandler(this.KbdEnChar_Click);
             // 
             // NameChangingFormEN
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Black;
             this.BackgroundImage = global::ALTTPSRAMEditor.Properties.Resources.filename_USA;
-            this.ClientSize = new System.Drawing.Size(512, 729);
+            this.ClientSize = new System.Drawing.Size(512, 704);
             this.Controls.Add(this.kbdENSpace);
             this.Controls.Add(this.kbdENCharComma);
             this.Controls.Add(this.kbdENCharPeriod);
@@ -1155,11 +1074,11 @@ namespace ALTTPSRAMEditor
             this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
+            this.MinimizeBox = false;
+            this.StartPosition = System.Windows.Forms.FormStartPosition.CenterParent;
             this.Name = "NameChangingFormEN";
             this.Text = "Change Player Name (USA/EUR)";
-            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.NameChangingFormEn_FormClosing);
             this.Load += new System.EventHandler(this.NameChangingFormEn_Load);
-            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.NameChangingFormEn_KeyDown);
             ((System.ComponentModel.ISupportInitialize)(this.kbdENCharA)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.kbdENCharB)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureENNameChar0)).EndInit();

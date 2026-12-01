@@ -1,4 +1,4 @@
-﻿// ReSharper disable InconsistentNaming
+// ReSharper disable InconsistentNaming
 // ReSharper disable LocalizableElement
 
 namespace ALTTPSRAMEditor;
@@ -8,12 +8,6 @@ namespace ALTTPSRAMEditor;
 [SuppressMessage("Style", "IDE1006:Naming Styles")]
 public partial class MainForm : Form
 {
-    private const int
-        nameStartX = 375; // Position to the right of "Filename" label (labelFilename is at x=218, text width ~49)
-
-    private const int
-        nameStartY = 90; // Align with the "Filename" label (labelFilename is at y=33, adjust to align baselines)
-
     // Define bottle array
     private static readonly int[] bottleContents =
     [
@@ -41,20 +35,11 @@ public partial class MainForm : Form
         Mushroom
     ];
 
-    private static int pos;
-
     // Services
     private readonly GameService _gameService;
 
-    // Initialize the font data
-    private readonly Image en_fnt = en_font;
-
-    // Initialize some assets
-    private readonly Image imgHeartContainerFull = HeartContainerFull;
-    private readonly Image imgHeartContainerPartial = HeartContainerPartial;
-    private readonly Image jpn_fnt = jpn_font;
-
-    private bool canRefresh = true;
+    private readonly ToolTip editorTips = new();
+    private int? copiedSlot;
     private string displayPlayerName = string.Empty;
     private SaveRegion saveRegion = SaveRegion.JPN;
 
@@ -63,6 +48,7 @@ public partial class MainForm : Form
         InitializeComponent();
         TextCharacterData = textCharacterData;
         _gameService = new GameService();
+        ConfigureEditorControls();
 
         // Subscribe to service events
         _gameService.SaveSlotChanged += OnSaveSlotChanged;
@@ -73,9 +59,10 @@ public partial class MainForm : Form
 
     private void OnSaveSlotChanged(object? sender, SaveSlotChangedEventArgs e)
     {
+        HideAllGroupBoxesExcept(groupItemDetails);
         UpdatePlayerName();
         UpdateAllConfigurables(e.SaveSlot);
-        Refresh();
+        UpdatePasteButton();
     }
 
     private void OnSramLoaded(object? sender, SramLoadedEventArgs e)
@@ -92,49 +79,43 @@ public partial class MainForm : Form
 
     private void OpenSRM()
     {
-        var fd1 = new OpenFileDialog
+        using var fd1 = new OpenFileDialog
         {
-            Filter = "SRAM|*.srm|SaveRAM|*.SaveRAM|All Files|*.*" // Filter to show.srm files only.
+            Filter = "SRAM files (*.srm;*.SaveRAM)|*.srm;*.SaveRAM|All files (*.*)|*.*",
+            Title = "Open a Zelda SRAM file"
         };
 
         // Prompt the user to open a file, then check if a valid file was opened.
-        if (!fd1.ShowDialog().Equals(DialogResult.OK))
+        if (fd1.ShowDialog(this) != DialogResult.OK)
         {
             return;
         }
 
-        var (success, message, region) = _gameService.OpenFile(fd1.FileName, TextCharacterData);
+        LoadSramFile(fd1.FileName);
+    }
+
+    private void LoadSramFile(string path)
+    {
+        var (success, message, region) = _gameService.OpenFile(path, TextCharacterData);
 
         if (!success)
         {
-            MessageBox.Show(message);
+            MessageBox.Show(this, message, "Could not open SRAM", MessageBoxButtons.OK, MessageBoxIcon.Error);
             helperText.Text = message;
             return;
         }
 
         helperText.Text = message;
         saveRegion = region!.Value;
+        copiedSlot = null;
+        buttonOpenSram.Visible = false;
+        saveCTRLSToolStripMenuItem.Enabled = true;
 
         radioFile1.Enabled = true;
         radioFile2.Enabled = true;
         radioFile3.Enabled = true;
 
-        // Determine which save slot we have opened and update UI
-        var currentSlot = radioFile1.Checked ? 1 : radioFile2.Checked ? 2 : 3;
-        _gameService.SetCurrentSlot(currentSlot);
-
-        var thisSlot = GetSaveSlot();
-        if (thisSlot.SaveIsValid())
-        {
-            UpdatePlayerName();
-            UpdateAllConfigurables(thisSlot);
-        }
-        else
-        {
-            ShowEmptySlotUI();
-        }
-
-        Refresh();
+        _gameService.SetCurrentSlot(SelectedSlot);
     }
 
     private void SaveSRM()
@@ -148,53 +129,19 @@ public partial class MainForm : Form
         var (success, message) = _gameService.SaveFile();
         helperText.Text = message;
 
-        if (success)
+        if (!success)
         {
-            buttonWrite.Enabled = false;
+            MessageBox.Show(this, message, "Could not save SRAM", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
     }
 
-    private void ShowEmptySlotUI()
-    {
-        HideAllGroupBoxesExcept(groupFileSelect);
-        groupBoxHUD.Visible = false;
-        groupInventory.Visible = false;
-        groupPendantsCrystals.Visible = false;
-        labelFilename.Visible = false;
-        buttonChangeName.Visible = false;
-        buttonResetDeaths.Visible = false;
-        buttonCreate.Enabled = true;
-        buttonCreate.Visible = true;
-        buttonCopy.Visible = false;
-    }
+    private int SelectedSlot => radioFile1.Checked ? 1 : radioFile2.Checked ? 2 : 3;
 
     private void exitToolStripMenuItem_Click(object sender, EventArgs e) =>
         // Terminate the program if we select "Exit" in the Menu Bar
         Application.Exit();
 
     private void saveCTRLSToolStripMenuItem_Click(object sender, EventArgs e) => SaveSRM();
-
-    private void MainForm_KeyDown(object sender, KeyEventArgs e)
-    {
-        if (!e.Control) // Handle CTRL shortcuts
-        {
-            return;
-        }
-
-        switch (e.KeyCode.ToString())
-        {
-            case "O": // CTRL+O: Open file
-                OpenSRM();
-                break;
-            case "S": // CTRL+S: Save file
-                SaveSRM();
-                break;
-            case "Q": // CTRL+Q: Quit program
-                // Terminate the program if we select "Exit" in the Menu Bar
-                Application.Exit();
-                break;
-        }
-    }
 
     private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
     {
@@ -209,48 +156,62 @@ public partial class MainForm : Form
 
     private void buttonCreate_Click(object sender, EventArgs e)
     {
-        var slot = radioFile1.Checked ? 1 : radioFile2.Checked ? 2 : 3;
-        var savslot = _gameService.CreateFile(slot, saveRegion, TextCharacterData);
-        helperText.Text = $"Created File {slot}!";
-
-        UpdatePlayerName();
-        UpdateAllConfigurables(savslot);
-
-        Refresh();
+        _gameService.CreateFile(SelectedSlot, saveRegion, TextCharacterData);
+        helperText.Text = $"Created slot {SelectedSlot}. Use File → Save SRAM to write it to disk.";
     }
 
     private void buttonCopy_Click(object sender, EventArgs e)
     {
-        var slot = radioFile1.Checked ? 1 : radioFile2.Checked ? 2 : 3;
+        var slot = SelectedSlot;
+        var current = GetSaveSlot();
+        // Copy what the editor shows, even before the SRAM has been written to disk.
+        current.UpdatePlayer();
+        current.CommitPlayerName();
+        current.ValidateSave();
         var message = _gameService.CopyFile(slot, TextCharacterData);
-        helperText.Text = $"Copied File {slot}!";
+        copiedSlot = slot;
+        helperText.Text = $"Copied slot {slot}. Select a different slot, then choose Paste slot.";
 
         if (message is { Length: > 0 })
         {
-            MessageBox.Show(message);
+            MessageBox.Show(this, message);
         }
 
-        buttonWrite.Enabled = true;
+        UpdatePasteButton();
     }
 
     private void buttonWrite_Click(object sender, EventArgs e)
     {
-        var slot = radioFile1.Checked ? 1 : radioFile2.Checked ? 2 : 3;
-        var savslot = _gameService.WriteFile(slot, TextCharacterData);
-        helperText.Text = $"Wrote to File {slot}!";
+        var slot = SelectedSlot;
+        if (copiedSlot is not { } source || source == slot)
+        {
+            return;
+        }
 
+        if (GetSaveSlot().SaveIsValid() && MessageBox.Show(this,
+                $"Replace slot {slot} with the copy of slot {source}?",
+                "Replace save slot?", MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+        {
+            return;
+        }
+
+        var savslot = _gameService.WriteFile(slot, TextCharacterData);
+        UpdatePlayerName();
         UpdateAllConfigurables(savslot);
-        Refresh();
+        helperText.Text = $"Pasted into slot {slot}. Use File → Save SRAM to write it to disk.";
     }
+
+    private void UpdatePasteButton() => buttonWrite.Enabled = copiedSlot is { } source && source != SelectedSlot;
 
     private void buttonErase_Click(object sender, EventArgs e)
     {
-        var selFile = radioFile1.Checked ? 1 : radioFile2.Checked ? 2 : 3;
+        var selFile = SelectedSlot;
 
-        var dialogResult = MessageBox.Show(
-            $"You are about to PERMANENTLY ERASE File {selFile}! Are you sure you want to erase it? There is no undo!",
-            $"Erase File {selFile}?",
-            MessageBoxButtons.YesNo);
+        var dialogResult = MessageBox.Show(this,
+            $"Erase slot {selFile}? The change will be written to disk when you save the SRAM.",
+            $"Erase slot {selFile}?",
+            MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
 
         if (dialogResult != DialogResult.Yes)
         {
@@ -258,10 +219,8 @@ public partial class MainForm : Form
         }
 
         _gameService.EraseFile(selFile);
-        helperText.Text = $"Erased File {selFile}.";
-        var savslot = _gameService.GetSaveSlot(selFile);
-        canRefresh = true;
-        UpdateAllConfigurables(savslot);
+        _gameService.SetCurrentSlot(selFile);
+        helperText.Text = $"Erased slot {selFile}. Use File → Save SRAM to write it to disk.";
     }
 
     public void SetPlayerName(string _str) => GetSaveSlot().SetPlayerName(_str);
@@ -281,12 +240,11 @@ public partial class MainForm : Form
         }
         else
         {
-            buttonChangeName.Enabled = true;
-            buttonResetDeaths.Enabled = true;
+            displayPlayerName = _str ?? savslot.GetPlayerName();
         }
 
-        displayPlayerName = _str ?? savslot.GetPlayerName();
-        Refresh(); // Update the screen, including the player name
+        playerNamePreview.AccessibleName = $"In-game name {displayPlayerName.Trim()}";
+        playerNamePreview.Invalidate();
     }
 
     private void UpdateArrowsMax()
@@ -305,13 +263,15 @@ public partial class MainForm : Form
     {
         if (savslot is null || !savslot.SaveIsValid())
         {
-            HideAllGroupBoxesExcept(groupFileSelect);
+            HideAllGroupBoxesExcept(groupItemDetails);
+            itemDetailsHint.Text = "This slot is empty or invalid. Create a slot or paste one you copied.";
 
             buttonCreate.Enabled = true;
             buttonCreate.Visible = true;
             buttonCopy.Visible = false;
             groupBoxHUD.Visible = false;
             groupInventory.Visible = false;
+            groupPlayer.Visible = false;
             numericUpDownRupeeCounter.Visible = false;
             labelRupees.Visible = false;
             labelFilename.Visible = false;
@@ -336,6 +296,8 @@ public partial class MainForm : Form
         buttonCopy.Visible = true;
         groupBoxHUD.Visible = true;
         groupInventory.Visible = true;
+        groupPlayer.Visible = true;
+        itemDetailsHint.Text = "Select an inventory icon to edit its equipment or toggle it on or off.";
         numericUpDownRupeeCounter.Visible = true;
         labelRupees.Visible = true;
         labelFilename.Visible = true;
@@ -350,7 +312,7 @@ public partial class MainForm : Form
         labelHeartContainers.Visible = true;
         numericUpDownMagic.Visible = true;
         labelMagic.Visible = true;
-        labelMagic.Enabled = false;
+        labelMagic.Enabled = true;
         groupPendantsCrystals.Visible = true;
 
         var player = savslot.GetPlayer();
@@ -358,15 +320,7 @@ public partial class MainForm : Form
         numericUpDownRupeeCounter.Value = player.GetRupeesValue();
         numericUpDownHeartContainers.Value = player.GetHeartContainers();
         numericUpDownMagic.Value = player.GetCurrMagic();
-        textQuarterMagic.Visible = player.GetCurrMagicUpgrade() >= 0x2;
-
-        // Magic Bar Upgrades
-        pictureBoxMagicBar.Image = player.GetItemEquipment(MagicUpgradesAddress) switch
-        {
-            0x1 => lttp_magic_bar_halved,
-            0x2 => lttp_magic_bar_quarter,
-            _ => lttp_magic_bar
-        };
+        UpdateMagicUpgradeUI(player.GetCurrMagicUpgrade());
 
         CheckBowAndArrows();
 
@@ -652,6 +606,8 @@ public partial class MainForm : Form
 
         // Update the playerName textbox
         UpdatePlayerName();
+        pictureBoxHeartContainerPreview.Invalidate();
+        pictureBoxMagicBar.Invalidate();
 
         void CheckBowAndArrows()
         {
@@ -791,215 +747,83 @@ public partial class MainForm : Form
 
     private void fileRadio(object sender, EventArgs e)
     {
-        // User clicked a radio button to change file save slots
-        if (sender is not RadioButton { Checked: true })
+        if (sender is not RadioButton { Checked: true } || !_gameService.HasLoadedFile)
         {
             return;
         }
 
-        var slot = radioFile1.Checked ? 1 : radioFile2.Checked ? 2 : 3;
+        var slot = SelectedSlot;
         _gameService.SetCurrentSlot(slot);
-
-        var savslot = GetSaveSlot();
-        var player = savslot.GetPlayer();
-        UpdatePlayerName();
-        numericUpDownRupeeCounter.Value = player.GetRupeesValue();
-        UpdateAllConfigurables(savslot);
-        helperText.Text = !savslot.SaveIsValid()
-            ? $"Save slot {slot} is empty or invalid."
-            : $"Editing Save slot {slot}.";
+        helperText.Text = copiedSlot is { } source && buttonWrite.Enabled
+            ? $"Slot {source} is copied. Paste it into slot {slot}, or keep editing."
+            : GetSaveSlot().SaveIsValid()
+                ? $"Editing slot {slot}."
+                : $"Slot {slot} is empty or invalid.";
     }
 
-    protected override void OnPaint(PaintEventArgs e)
+    private void PaintPlayerName(object? sender, PaintEventArgs e)
     {
-        base.OnPaint(e);
-
-        if (!_gameService.HasLoadedFile)
+        var region = GetSaveSlot().GetRegion();
+        var japanese = region == SaveRegion.JPN;
+        var atlas = japanese ? jpn_font : en_font;
+        var glyphs = japanese ? TextCharacterData.JpChar : TextCharacterData.EnChar;
+        var width = japanese ? 32 : 16;
+        var limit = japanese ? 4 : 6;
+        for (var i = 0; i < Math.Min(displayPlayerName.Length, limit); i++)
         {
-            return;
-        }
-
-        var savslot = GetSaveSlot();
-
-        if (!savslot.SaveIsValid() || !savslot.GetIsValid())
-        {
-            textQuarterMagic.Visible = false;
-            if (!canRefresh)
+            var character = displayPlayerName[i];
+            if (glyphs.TryGetValue(character, out var tile))
             {
-                return;
-            }
-
-            canRefresh = false;
-            Refresh();
-            return;
-        }
-
-        // Initialize the brush for drawing, then draw the black box behind the player name
-        var rectBrush = new SolidBrush(Color.Black);
-        const int border = 2;
-        const int scale = 2; // Matching the scale in DrawTile
-        const int charWidth = 8 * scale; // 16 pixels per character
-        const int charHeight = 16 * scale; // 32 pixels per character
-        const int maxNameLength = 6; // Maximum characters in a name
-        e.Graphics.FillRectangle(rectBrush, new Rectangle(
-            nameStartX - border,
-            nameStartY - border,
-            charWidth * maxNameLength + border * 2,
-            charHeight + border * 2));
-
-        // Grab the player so we can get their info
-        var player = savslot.GetPlayer();
-
-        // Now we'll loop through and draw all the hearts as required to represent the player's health
-        // First, create a blank canvas so we can draw to it (this is abstract, won't show up on the screen, it's just in the computer memory)
-        var fillRect = new Rectangle(0, 0, 84, 20);
-        var tex = new Bitmap(fillRect.Width, fillRect.Height);
-
-        // Draw onto the blank canvas we created
-        using var heartContainersGr = Graphics.FromImage(tex);
-        // Apply some pixel-perfect settings before we draw anything...
-        heartContainersGr.Clear(Color.Transparent);
-        heartContainersGr.InterpolationMode = InterpolationMode.NearestNeighbor;
-        heartContainersGr.PixelOffsetMode = PixelOffsetMode.Half;
-
-        double heartContainers = player.GetHeartContainers();
-        for (var i = 0; i < heartContainers / 8; i++)
-        {
-            var xOff = i % 10 * 8;
-            var yOff = i / 10 * 8;
-            if (i >= heartContainers / 8.0f - 1.0f && heartContainers % 8 != 0)
-            {
-                heartContainersGr.DrawImage(imgHeartContainerPartial, 2 + xOff, 2 + yOff);
-            }
-            else
-            {
-                heartContainersGr.DrawImage(imgHeartContainerFull, 2 + xOff, 2 + yOff);
+                var bounds = PixelArt.ScaleBounds(playerNamePreview.ClientSize, new Size(136, 36),
+                    new Rectangle(4 + i * width, 2, 16, 32));
+                PixelArt.Draw(e.Graphics, atlas, bounds, PixelArt.Tile(tile, region));
             }
         }
+    }
 
-        // Write all the contents of the canvas into the heart container preview PictureBox on the Form
-        pictureBoxHeartContainerPreview.Image = tex;
-        Image magicContainer = player.GetCurrMagicUpgrade() switch
+    private void PaintHeartPreview(object? sender, PaintEventArgs e)
+    {
+        var health = GetCurrentSlotPlayer().GetHeartContainers();
+        for (var i = 0; i < Math.Min(20, (health + 7) / 8); i++)
         {
-            0x1 => lttp_magic_bar_halved,
-            0x2 => lttp_magic_bar_quarter,
+            var image = health >= (i + 1) * 8 ? HeartContainerFull : HeartContainerPartial;
+            var bounds = PixelArt.ScaleBounds(pictureBoxHeartContainerPreview.ClientSize, new Size(84, 20),
+                new Rectangle(2 + i % 10 * 8, 2 + i / 10 * 8, 8, 8));
+            PixelArt.Draw(e.Graphics, image, bounds, new Rectangle(Point.Empty, image.Size));
+        }
+    }
+
+    private void PaintMagicPreview(object? sender, PaintEventArgs e)
+    {
+        var player = GetCurrentSlotPlayer();
+        var image = player.GetCurrMagicUpgrade() switch
+        {
+            1 => lttp_magic_bar_halved,
+            2 => lttp_magic_bar_quarter,
             _ => lttp_magic_bar
         };
+        var size = pictureBoxMagicBar.ClientSize;
+        PixelArt.Draw(e.Graphics, image, new Rectangle(Point.Empty, size), new Rectangle(Point.Empty, image.Size));
 
-        // Create another blank canvas so we can draw to it
-        fillRect = new Rectangle(0, 0, magicContainer.Width, magicContainer.Height);
-        tex = new Bitmap(fillRect.Width, fillRect.Height);
-
-        // Draw onto the blank canvas we created
-        using var magicMeterGr = Graphics.FromImage(tex);
-        // Apply some pixel-perfect settings before we draw anything...
-        magicMeterGr.Clear(Color.Transparent);
-        magicMeterGr.InterpolationMode = InterpolationMode.NearestNeighbor;
-        magicMeterGr.PixelOffsetMode = PixelOffsetMode.Half;
-
-        // Draw the empty magic bar container into the canvas (not to the screen)
-        var currMagic = player.GetCurrMagic();
-        magicMeterGr.DrawImage(magicContainer, 0, 0);
-
-        // Using a colored rectangle, fill the magic bar with a bar representing magic, based on what the player's current magic value is
-        rectBrush.Color = ColorTranslator.FromHtml("#FF21C329");
-        fillRect = new Rectangle(0 + 4, 0 - (currMagic + 3) / 4 + 40, 8, (currMagic + 3) / 4);
-        magicMeterGr.FillRectangle(rectBrush, fillRect);
-
-        // If necessary, draw the white "1-pixel-line" part of the magic bar fill, for aesthetic purposes
-        if (currMagic > 0)
+        var fill = (player.GetCurrMagic() + 3) / 4;
+        if (fill > 0)
         {
-            rectBrush.Color = ColorTranslator.FromHtml("#FFFFFBFF");
-            fillRect = new Rectangle(5, -((currMagic + 3) / 4) + 40, 6, 1);
-            magicMeterGr.FillRectangle(rectBrush,
-                fillRect); // Could probably use a pen w/ DrawLine() here, but might as well recycle the rectangle
+            using var green = new SolidBrush(Color.FromArgb(33, 195, 41));
+            e.Graphics.FillRectangle(green, PixelArt.ScaleBounds(size, image.Size, new Rectangle(4, 40 - fill, 8, fill)));
+            e.Graphics.FillRectangle(Brushes.White, PixelArt.ScaleBounds(size, image.Size, new Rectangle(5, 40 - fill, 6, 1)));
         }
-
-        // Write all the contents of the canvas into the magic bar's PictureBox on the Form
-        pictureBoxMagicBar.Image = tex;
-
-        // Get rid of the brush to prevent memory leaks
-        rectBrush.Dispose();
-
-        DrawDisplayPlayerName(e);
-    }
-
-    private void DrawDisplayPlayerName(PaintEventArgs e)
-    {
-        switch (saveRegion)
-        {
-            case SaveRegion.JPN:
-                {
-                    pos = 0;
-                    foreach (var letter in displayPlayerName.Select(c => c switch
-                             {
-                                 ' ' => '　',
-                                 '－' or '-' => 'ー',
-                                 _ => c
-                             }))
-                    {
-                        DrawTile(jpn_fnt, TextCharacterData.JpChar[letter], e, pos);
-                        pos += 16;
-                    }
-
-                    break;
-                }
-            case SaveRegion.USA:
-                {
-                    pos = 0;
-                    foreach (var c in displayPlayerName)
-                    {
-                        DrawTile(en_fnt, TextCharacterData.EnChar[c], e, pos);
-                        pos += 8;
-                    }
-
-                    break;
-                }
-            case SaveRegion.EUR:
-                break;
-            default:
-#pragma warning disable CA2208 // Instantiate argument exceptions correctly
-                throw new ArgumentOutOfRangeException(nameof(saveRegion));
-#pragma warning restore CA2208 // Instantiate argument exceptions correctly
-        }
-    }
-
-    private void DrawTile(Image source, int tileID, PaintEventArgs e, int _pos)
-    {
-        var tileset_width = 27; // English Font
-        if (saveRegion == SaveRegion.JPN)
-        {
-            tileset_width = 20; // Japanese Font
-        }
-
-        const int tile_w = 8;
-        const int tile_h = 16;
-        var x = tileID % tileset_width * tile_w;
-        var y = tileID / tileset_width * tile_h;
-        const int width = 8;
-        const int height = 16;
-        const int scale = 2; // Scale up for visibility in .NET 10
-        var crop = new Rectangle(x, y, width, height);
-        var bmp = new Bitmap(crop.Width * scale, crop.Height * scale);
-
-        using var gr = Graphics.FromImage(bmp);
-        gr.InterpolationMode = InterpolationMode.NearestNeighbor;
-        gr.PixelOffsetMode = PixelOffsetMode.Half;
-        gr.DrawImage(source, new Rectangle(0, 0, bmp.Width, bmp.Height), crop, GraphicsUnit.Pixel);
-
-        e.Graphics.InterpolationMode = InterpolationMode.NearestNeighbor;
-        e.Graphics.PixelOffsetMode = PixelOffsetMode.Half;
-        e.Graphics.DrawImage(bmp, nameStartX + _pos * scale, nameStartY);
     }
 
     private void buttonChangeName_Click(object sender, EventArgs e)
     {
-        Form nameForm = saveRegion == SaveRegion.JPN
+        using Form nameForm = GetSaveSlot().GetRegion() == SaveRegion.JPN
             ? new NameChangingFormJp(this)
             : new NameChangingFormEn(this);
-        nameForm.ShowDialog();
+        if (nameForm.ShowDialog(this) == DialogResult.OK)
+        {
+            helperText.Text = "Name updated. Use File → Save SRAM to write it to disk.";
+        }
     }
-
     private void numericUpDownArrowsHeld_ValueChanged(object sender, EventArgs e)
     {
         var player = GetCurrentSlotPlayer();
@@ -1009,24 +833,6 @@ public partial class MainForm : Form
 
     private void pictureBox1_Click(object sender, EventArgs e) =>
         HideAllGroupBoxesExcept(groupBoxBoomerangConfig);
-
-    private void HideAllGroupBoxesExcept(GroupBox currentGroupBox)
-    {
-        foreach (Control c in Controls)
-        {
-            if (c.GetType() == typeof(GroupBox) &&
-                !c.Equals(currentGroupBox) &&
-                !c.Equals(groupInventory) &&
-                !c.Equals(groupFileSelect) &&
-                !c.Equals(groupPendantsCrystals) &&
-                !c.Equals(groupBoxHUD))
-            {
-                c.Visible = false;
-            }
-        }
-
-        currentGroupBox.Visible = true;
-    }
 
     private void boomerangRadio(object sender, EventArgs e)
     {
@@ -1306,13 +1112,13 @@ public partial class MainForm : Form
     private void numericUpDownHeartContainers_ValueChanged(object sender, EventArgs e)
     {
         GetSaveSlot().GetPlayer().SetHeartContainers((int)numericUpDownHeartContainers.Value);
-        Refresh();
+        pictureBoxHeartContainerPreview.Invalidate();
     }
 
     private void numericUpDownMagic_ValueChanged(object sender, EventArgs e)
     {
         GetSaveSlot().GetPlayer().SetMagic((int)numericUpDownMagic.Value);
-        Refresh();
+        pictureBoxMagicBar.Invalidate();
     }
 
     private void pictureShovelFlute_Click(object sender, EventArgs e) =>
@@ -1549,21 +1355,21 @@ public partial class MainForm : Form
 
     private void pictureBoxMagicBar_Click(object sender, EventArgs e)
     {
-        var player = GetCurrentSlotPlayer();
-        var newUpgrade = ItemManagementService.CycleMagicUpgrade(player.GetCurrMagicUpgrade());
-        player.SetMagicUpgrade(newUpgrade);
+        var currentUpgrade = GetCurrentSlotPlayer().GetCurrMagicUpgrade();
+        SetMagicUpgrade(ItemManagementService.CycleMagicUpgrade(currentUpgrade));
+    }
 
-        var (magicBarImage, magicBarTextVisible) = newUpgrade switch
-        {
-            0x1 => (lttp_magic_bar_halved, false),
-            0x2 => (lttp_magic_bar_quarter, true),
-            _ => (lttp_magic_bar, false)
-        };
+    private void SetMagicUpgrade(int upgrade)
+    {
+        GetCurrentSlotPlayer().SetMagicUpgrade(upgrade);
+        UpdateMagicUpgradeUI(upgrade);
+        pictureBoxMagicBar.Invalidate();
+    }
 
-        pictureBoxMagicBar.Image = magicBarImage;
-        textQuarterMagic.Visible = magicBarTextVisible;
-
-        Refresh();
+    private void UpdateMagicUpgradeUI(int upgrade)
+    {
+        magicUpgradeChoice.SelectedIndex = upgrade is 0 or 1 or 2 ? upgrade : 0;
+        textQuarterMagic.Visible = upgrade == 2;
     }
 
     private void numericUpDownBombUpgrades_ValueChanged(object sender, EventArgs e)
