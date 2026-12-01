@@ -121,5 +121,5 @@ internal sealed class PixelArtPictureBox : PictureBox
     }
 
     protected override bool IsInputKey(Keys keyData) =>
-        (TabStop && keyData is Keys.Enter or Keys.Space) || base.IsInputKey(keyData);
+        TabStop && keyData is Keys.Enter or Keys.Space || base.IsInputKey(keyData);
 }

@@ -7,11 +7,9 @@ namespace ALTTPSRAMEditor;
 [SuppressMessage("Style", "IDE1006:Naming Styles")]
 public partial class NameChangingFormJp : NameEditorForm
 {
-    private readonly StringBuilder currName;
-    private readonly ushort[] currNameRaw;
+    private readonly char[] currName;
     private readonly Dictionary<char, int> jpChar;
     private readonly MainForm mainForm;
-    private readonly Dictionary<ushort, char> rawJpChar;
     private int charPos;
     private readonly Bitmap jpFnt = jpn_font;
 
@@ -21,9 +19,7 @@ public partial class NameChangingFormJp : NameEditorForm
         ConfigureArtwork(pictureJPCharHeart, kbdJPMoveLeft, kbdJPMoveRight, kbdJPSpace, kbdJPEnd);
         this.mainForm = mainForm;
         jpChar = mainForm.TextCharacterData.JpChar;
-        rawJpChar = mainForm.TextCharacterData.RawJpChar;
-        currName = new StringBuilder(this.mainForm.GetPlayerName().PadRight(4, '　')[..4]);
-        currNameRaw = new ushort[4];
+        currName = CreateNameBuffer(mainForm.GetPlayerName(), SaveRegion.JPN);
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -59,12 +55,7 @@ public partial class NameChangingFormJp : NameEditorForm
 
     protected override void OnKeyPress(KeyPressEventArgs e)
     {
-        var character = e.KeyChar switch
-        {
-            ' ' => '　',
-            '-' or '－' => 'ー',
-            _ => char.ToUpperInvariant(e.KeyChar)
-        };
+        var character = TextCharacterData.NormalizePlayerNameCharacter(e.KeyChar, SaveRegion.JPN);
         if (jpChar.ContainsKey(character))
         {
             TypeChar(character);
@@ -334,18 +325,6 @@ public partial class NameChangingFormJp : NameEditorForm
         UpdateDisplayName();
     }
 
-    private void UpdatePlayerName()
-    {
-        mainForm.SetPlayerName(currName.ToString());
-        for (var i = 0; i < currName.Length; i++)
-        {
-            currNameRaw[i] = rawJpChar.FirstOrDefault(x => x.Value == currName[i]).Key;
-        }
-
-        mainForm.SetPlayerNameRaw(currNameRaw);
-        mainForm.UpdatePlayerName();
-    }
-
     private void MoveCursor(int step)
     {
         charPos = (charPos + step + currName.Length) % currName.Length;
@@ -572,10 +551,5 @@ public partial class NameChangingFormJp : NameEditorForm
 
     private void kbdJpEnd_Click(object sender, EventArgs e) => ApplyName();
 
-    private void ApplyName()
-    {
-        UpdatePlayerName();
-        DialogResult = DialogResult.OK;
-        Close();
-    }
+    private void ApplyName() => ApplyNameToSlot(mainForm, currName);
 }

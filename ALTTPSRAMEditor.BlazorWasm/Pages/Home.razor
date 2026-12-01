@@ -83,6 +83,7 @@
             </span>
             </div>
             <MudTextField @bind-Value="@PlayerName"
+                          MaxLength="@PlayerNameMaxLength"
                           Label="Player Name"
                           Variant="@Variant.Outlined"
                           Class="mt-3"/>
@@ -109,7 +110,7 @@
                 {
                     <button type="button"
                             class="flex items-center justify-center rounded border border-slate-700 bg-slate-900 p-1 hover:border-slate-400"
-                            @onclick="@(() => ToggleInventoryItem(slot))">
+                            @onclick="@slot.ToggleAction">
                         <img class="pixelated h-10 w-10"
                              src="@slot.ImageSelector()"
                              alt="@slot.Name"/>
@@ -322,7 +323,7 @@
                     {
                         <button type="button"
                                 class="flex items-center justify-center rounded border border-transparent hover:border-slate-400"
-                                @onclick="@(() => TogglePendant(pendant))">
+                                @onclick="@pendant.ToggleAction">
                             <img class="pixelated h-10 w-10"
                                  src="@pendant.ImageSelector()"
                                  alt="@pendant.Name"/>
@@ -334,7 +335,7 @@
                     {
                         <button type="button"
                                 class="flex items-center justify-center rounded border border-transparent hover:border-slate-400"
-                                @onclick="@(() => ToggleCrystal(crystal))">
+                                @onclick="@crystal.ToggleAction">
                             <img class="pixelated h-8 w-8"
                                  src="@crystal.ImageSelector()"
                                  alt="@crystal.Name"/>

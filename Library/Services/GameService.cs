@@ -31,41 +31,28 @@ public class GameService
     /// <summary>
     /// Opens an SRAM file
     /// </summary>
-    public (bool success, string message, SaveRegion? region) OpenFile(string filePath,
-        TextCharacterData textCharacterData)
-    {
-        var loadResult = fileService.LoadSramFile(filePath);
-
-        if (!loadResult.Success || loadResult.Data is null)
-        {
-            return (false, loadResult.ErrorMessage ?? "Unknown error", null);
-        }
-
-        CurrentFilePath = filePath;
-        var region = gameStateService.LoadSram(loadResult.Data, textCharacterData);
-
-        return (true, $"Opened {filePath}", region);
-    }
+    public SramLoadResult OpenFile(string filePath, TextCharacterData textCharacterData) =>
+        FinishLoad(fileService.LoadSramFile(filePath), filePath, textCharacterData);
 
     /// <summary>
     /// Loads SRAM data from memory
     /// </summary>
-    public (bool success, string message, SaveRegion? region) LoadSramData(byte[] data,
-        TextCharacterData textCharacterData, string fileName = "")
-    {
-        var loadResult = fileService.LoadSramData(data);
+    public SramLoadResult LoadSramData(byte[] data, TextCharacterData textCharacterData, string fileName = "") =>
+        FinishLoad(fileService.LoadSramData(data), fileName, textCharacterData);
 
-        if (!loadResult.Success || loadResult.Data is null)
+    private SramLoadResult FinishLoad(SramDataLoadResult result, string fileName, TextCharacterData textCharacterData) =>
+        result switch
         {
-            return (false, loadResult.ErrorMessage ?? "Unknown error", null);
-        }
+            ValidatedSramData validated => LoadValidatedSram(validated, fileName, textCharacterData),
+            SramLoadError error => error
+        };
 
+    private LoadedSram LoadValidatedSram(ValidatedSramData validated, string fileName, TextCharacterData textCharacterData)
+    {
         CurrentFilePath = fileName;
-        var region = gameStateService.LoadSram(loadResult.Data, textCharacterData);
+        var region = gameStateService.LoadSram(validated.Data, textCharacterData);
 
-        return (true, string.IsNullOrWhiteSpace(fileName)
-            ? "Loaded SRAM data"
-            : $"Opened {fileName}", region);
+        return new LoadedSram(region, string.IsNullOrWhiteSpace(fileName) ? "Loaded SRAM data" : $"Opened {fileName}");
     }
 
     /// <summary>
@@ -184,6 +171,9 @@ public class GameService
     /// Updates player name
     /// </summary>
     public void SetPlayerName(string name) => GetCurrentSaveSlot().SetPlayerName(name);
+
+    public bool TrySetPlayerName(ReadOnlySpan<char> name, out string error) =>
+        GetCurrentSaveSlot().TrySetPlayerName(name, out error);
 
     /// <summary>
     /// Updates player name (raw format)

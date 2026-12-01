@@ -2,7 +2,7 @@
 
     <PropertyGroup>
         <!-- Determine the OS and architecture for Tailwind CLI binary -->
-        <TailwindVersion>v4.0.11</TailwindVersion>
+        <TailwindVersion>v4.3.5</TailwindVersion>
 
         <TailwindOS Condition="'$(OS)' == 'Windows_NT'">windows</TailwindOS>
         <TailwindOS Condition="'$(OS)' != 'Windows_NT' And '$([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::Linux)))' == 'true'">linux</TailwindOS>
@@ -24,9 +24,10 @@
         <TailwindDownloadUrl>https://github.com/tailwindlabs/tailwindcss/releases/download/$(TailwindVersion)/$(TailwindBinaryName)</TailwindDownloadUrl>
         <TailwindChecksumsUrl>https://github.com/tailwindlabs/tailwindcss/releases/download/$(TailwindVersion)/sha256sums.txt</TailwindChecksumsUrl>
 
-        <TailwindCliPath Condition="'$(OS)' != 'Windows_NT'">$(MSBuildThisFileDirectory)bin\tailwindcss</TailwindCliPath>
-        <TailwindCliPath Condition="'$(OS)' == 'Windows_NT'">$(MSBuildThisFileDirectory)bin\tailwindcss.exe</TailwindCliPath>
-        <TailwindChecksumsPath>$(MSBuildThisFileDirectory)bin\sha256sums.txt</TailwindChecksumsPath>
+        <TailwindCacheDir>$(MSBuildThisFileDirectory)obj\tailwind\$(TailwindVersion)\$(TailwindOS)-$(TailwindArch)</TailwindCacheDir>
+        <TailwindDownloadDir>$(TailwindCacheDir)\download</TailwindDownloadDir>
+        <TailwindCliPath>$(TailwindCacheDir)\$(TailwindBinaryName)</TailwindCliPath>
+        <TailwindChecksumsPath>$(TailwindDownloadDir)\sha256sums.txt</TailwindChecksumsPath>
 
         <TailwindInputCss>$(MSBuildThisFileDirectory)wwwroot\css\tailwind.input.css</TailwindInputCss>
         <TailwindOutputCss>$(MSBuildThisFileDirectory)wwwroot\css\tailwind.css</TailwindOutputCss>
@@ -34,22 +35,27 @@
         <TailwindMarkerFile>$(MSBuildThisFileDirectory)obj\tailwind.$(Configuration).marker</TailwindMarkerFile>
     </PropertyGroup>
 
+    <ItemGroup>
+        <TailwindSources Include="$(MSBuildThisFileDirectory)**\*.razor;$(MSBuildThisFileDirectory)wwwroot\**\*.html"
+                         Exclude="$(MSBuildThisFileDirectory)bin\**;$(MSBuildThisFileDirectory)obj\**" />
+    </ItemGroup>
+
     <!-- Download Tailwind CSS CLI if not present -->
     <Target Name="DownloadTailwindCli"
             BeforeTargets="TailwindBuild"
             Condition="'$(SkipTailwind)' != 'true' And !Exists('$(TailwindCliPath)')">
         <Message Text="Downloading Tailwind CSS CLI checksums from $(TailwindChecksumsUrl)..." Importance="high"/>
-        <MakeDir Directories="$(MSBuildThisFileDirectory)bin"/>
+        <MakeDir Directories="$(TailwindDownloadDir)"/>
 
         <!-- Download checksums file -->
         <DownloadFile SourceUrl="$(TailwindChecksumsUrl)"
-                      DestinationFolder="$(MSBuildThisFileDirectory)bin"
+                      DestinationFolder="$(TailwindDownloadDir)"
                       DestinationFileName="sha256sums.txt"/>
 
         <!-- Download the binary -->
         <Message Text="Downloading Tailwind CSS CLI from $(TailwindDownloadUrl)..." Importance="high"/>
         <DownloadFile SourceUrl="$(TailwindDownloadUrl)"
-                      DestinationFolder="$(MSBuildThisFileDirectory)bin"
+                      DestinationFolder="$(TailwindDownloadDir)"
                       DestinationFileName="$(TailwindBinaryName)"/>
 
         <!-- Read checksums file and extract the expected hash for our binary -->
@@ -76,7 +82,7 @@
 
         <!-- Compute actual checksum of downloaded binary -->
         <PropertyGroup>
-            <TailwindBinaryPath>$(MSBuildThisFileDirectory)bin\$(TailwindBinaryName)</TailwindBinaryPath>
+            <TailwindBinaryPath>$(TailwindDownloadDir)\$(TailwindBinaryName)</TailwindBinaryPath>
         </PropertyGroup>
 
         <GetFileHash Files="$(TailwindBinaryPath)" Algorithm="SHA256">
@@ -93,9 +99,9 @@
         <Message Text="Checksum verification passed." Importance="high"/>
 
         <!-- Move binary to final location -->
+        <Exec Command="chmod +x &quot;$(TailwindBinaryPath)&quot;" Condition="'$(OS)' != 'Windows_NT'"/>
         <Move SourceFiles="$(TailwindBinaryPath)"
               DestinationFiles="$(TailwindCliPath)"/>
-        <Exec Command="chmod +x $(TailwindCliPath)" Condition="'$(OS)' != 'Windows_NT'"/>
         <Message Text="Tailwind CSS CLI downloaded and verified successfully." Importance="high"/>
     </Target>
 
@@ -104,7 +110,7 @@
     <Target Name="TailwindBuild"
             Condition="'$(SkipTailwind)' != 'true'"
             BeforeTargets="BeforeCompile;ResolveStaticWebAssetsInputs"
-            Inputs="$(TailwindInputCss);$(TailwindConfigJs);$(MSBuildThisFileDirectory)Tailwind.targets"
+            Inputs="$(TailwindInputCss);$(TailwindConfigJs);$(MSBuildThisFileDirectory)Tailwind.targets;@(TailwindSources)"
             Outputs="$(TailwindMarkerFile);$(TailwindOutputCss)">
         <PropertyGroup>
             <TailwindMinify Condition="'$(Configuration)' == 'Release'">--minify</TailwindMinify>

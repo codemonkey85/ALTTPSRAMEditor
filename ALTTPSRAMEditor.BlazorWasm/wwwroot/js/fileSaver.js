@@ -1,10 +1,18 @@
 window.alttpSramEditor = {
-    downloadFile: function (fileName, base64Data) {
+    downloadFile: function (fileName, bytes) {
+        const blob = new Blob([bytes], { type: "application/octet-stream" });
         const link = document.createElement("a");
+        const url = URL.createObjectURL(blob);
         link.download = fileName;
-        link.href = "data:application/octet-stream;base64," + base64Data;
-        document.body.appendChild(link);
-        link.click();
-        document.body.removeChild(link);
+        link.href = url;
+
+        try {
+            document.body.appendChild(link);
+            link.click();
+        } finally {
+            link.remove();
+            // Give the browser time to start reading the blob before revoking the URL.
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
     }
 };

@@ -1,54 +1,66 @@
-name: Deploy to GitHub Pages
+name: Build, test, and deploy
 
-# Run workflow on every push to the master branch
 on:
   push:
     branches: [master]
+  pull_request:
+    branches: [master]
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  deploy-to-github-pages:
-    # use ubuntu-latest image to run steps on
-    runs-on: ubuntu-latest
+  validate:
+    runs-on: windows-latest
     steps:
-      # uses GitHub's checkout action to checkout code form the master branch
-      - uses: actions/checkout@v6.0.1
-
-      # sets up .NET SDK
-      - name: Setup .NET Core SDK
-        uses: actions/setup-dotnet@v5.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          global-json-file: ./global.json
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
+
+      - name: Build solution
+        run: dotnet build ALTTPSRAMEditor.sln --configuration Release
+
+      - name: Test SRAM library
+        run: dotnet test Library.Tests/Library.Tests.csproj --configuration Release --no-build
+
+  deploy-to-github-pages:
+    if: github.event_name == 'push'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: github-pages-deploy
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          global-json-file: global.json
 
       - name: Install WASM workload
         run: dotnet workload install wasm-tools
 
-      - name: Restore NuGet packages
-        run: dotnet restore ALTTPSRAMEditor.BlazorWasm/ALTTPSRAMEditor.BlazorWasm.csproj
+      - name: Set the GitHub Pages base path
+        run: sed -i 's|<base href="/"[[:space:]]*/>|<base href="/ALTTPSRAMEditor/" />|' ALTTPSRAMEditor.BlazorWasm/wwwroot/index.html
 
-      - name: Test
-        run: dotnet test ALTTPSRAMEditor.BlazorWasm/ALTTPSRAMEditor.BlazorWasm.csproj
+      - name: Publish Blazor app
+        run: dotnet publish ALTTPSRAMEditor.BlazorWasm/ALTTPSRAMEditor.BlazorWasm.csproj --configuration Release --output release --nologo
 
-      # publishes Blazor project to the release-folder
-      - name: Publish .NET Core Project
-        run: dotnet publish ALTTPSRAMEditor.BlazorWasm/ALTTPSRAMEditor.BlazorWasm.csproj -c Release -o release --nologo
-
-      # changes the base-tag in index.html from '/' to 'ALTTPSRAMEditor' to match GitHub Pages repository subdirectory
-      - name: Change base-tag in index.html from / to ALTTPSRAMEditor
-        run: sed -i 's|<base href="/"\s*/>|<base href="/ALTTPSRAMEditor/" />|g' release/wwwroot/index.html
-
-      # copy index.html to 404.html to serve the same file when a file is not found
-      - name: copy index.html to 404.html
-        run: cp release/wwwroot/index.html release/wwwroot/404.html
-
-      # add .nojekyll file to tell GitHub pages to not treat this as a Jekyll project. (Allow files and folders starting with an underscore)
-      - name: Add .nojekyll file
-        run: touch release/wwwroot/.nojekyll
+      - name: Prepare Pages fallback
+        run: |
+          cp release/wwwroot/index.html release/wwwroot/404.html
+          touch release/wwwroot/.nojekyll
 
       - name: Commit wwwroot to GitHub Pages
-        uses: JamesIves/github-pages-deploy-action@v4.8.0
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4.9.0
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           branch: gh-pages

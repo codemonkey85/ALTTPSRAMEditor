@@ -1,5 +1,7 @@
 ﻿// ReSharper disable InconsistentNaming
 
+using System.Buffers.Binary;
+
 namespace Library.Classes;
 
 [Serializable]
@@ -139,14 +141,11 @@ public class Link
 
     public int GetCurrMagicUpgrade() => currMagicUpgrade;
 
-    public void SetRupeesValue(ushort val)
-    {
-        var byteArray = BitConverter.GetBytes(val);
-        byteArray.CopyTo(itemsAndEquipment, RupeesAddress);
-    }
+    public void SetRupeesValue(ushort val) =>
+        BinaryPrimitives.WriteUInt16LittleEndian(itemsAndEquipment.AsSpan(RupeesAddress), val);
 
     public ushort GetRupeesValue() =>
-        BitConverter.ToUInt16(itemsAndEquipment, RupeesAddress);
+        BinaryPrimitives.ReadUInt16LittleEndian(itemsAndEquipment.AsSpan(RupeesAddress));
 
     public int GetItemEquipment(int addr) => itemsAndEquipment[addr];
 }

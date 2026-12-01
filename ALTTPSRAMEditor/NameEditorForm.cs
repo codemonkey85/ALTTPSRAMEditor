@@ -8,6 +8,26 @@ public class NameEditorForm : Form
     private int cursorIndex;
     private double artScale = 1;
 
+    protected static char[] CreateNameBuffer(string name, SaveRegion region)
+    {
+        var buffer = new char[TextCharacterData.GetPlayerNameLength(region)];
+        buffer.AsSpan().Fill(TextCharacterData.NormalizePlayerNameCharacter(' ', region));
+        name.AsSpan(0, Math.Min(name.Length, buffer.Length)).CopyTo(buffer);
+        return buffer;
+    }
+
+    protected void ApplyNameToSlot(MainForm mainForm, ReadOnlySpan<char> name)
+    {
+        if (!mainForm.TrySetPlayerName(name, out var error))
+        {
+            MessageBox.Show(this, error, "Could not change name", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        DialogResult = DialogResult.OK;
+        Close();
+    }
+
     protected void ConfigureArtwork(PictureBox cursor, PictureBox left, PictureBox right, PictureBox space, PictureBox end)
     {
         // The designer coordinates are artwork pixels, not font-relative positions.
@@ -83,7 +103,7 @@ public class NameEditorForm : Form
             (double)(workArea.Height - frame.Height) / artwork.Height));
 
         var previousBounds = Bounds;
-        SuspendLayout();
+        using var painting = this.SuspendPainting(LayoutSuspendTraversal.TargetOnly);
         ClientSize = ScaleArtworkBounds(new Rectangle(Point.Empty, artwork.Size)).Size;
         foreach (var (control, bounds) in artBounds)
         {
@@ -93,8 +113,6 @@ public class NameEditorForm : Form
                 : bounds;
             control.Bounds = ScaleArtworkBounds(currentBounds);
         }
-        ResumeLayout(false);
-
         var center = Owner?.Bounds ?? previousBounds;
         var target = centerOnOwner
             ? new Point(center.Left + (center.Width - Width) / 2, center.Top + (center.Height - Height) / 2)

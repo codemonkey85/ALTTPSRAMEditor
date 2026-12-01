@@ -7,11 +7,9 @@ namespace ALTTPSRAMEditor;
 [SuppressMessage("Style", "IDE1006:Naming Styles")]
 public partial class NameChangingFormEn : NameEditorForm
 {
-    private readonly StringBuilder currName;
-    private readonly ushort[] currNameRaw;
+    private readonly char[] currName;
     private readonly Dictionary<char, int> enChar;
     private readonly MainForm mainForm;
-    private readonly Dictionary<ushort, char> rawEnChar;
     private int charPos;
     private readonly Bitmap enFnt = en_font;
 
@@ -21,9 +19,7 @@ public partial class NameChangingFormEn : NameEditorForm
         ConfigureArtwork(pictureENCharHeart, kbdENMoveLeft, kbdENMoveRight, kbdENSpace, kbdENEnd);
         this.mainForm = mainForm;
         enChar = mainForm.TextCharacterData.EnChar;
-        rawEnChar = mainForm.TextCharacterData.RawEnChar;
-        currName = new StringBuilder(this.mainForm.GetPlayerName().PadRight(6, ' ')[..6]);
-        currNameRaw = new ushort[6];
+        currName = CreateNameBuffer(mainForm.GetPlayerName(), SaveRegion.USA);
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
@@ -172,18 +168,6 @@ public partial class NameChangingFormEn : NameEditorForm
         UpdateDisplayName();
     }
 
-    private void UpdatePlayerName()
-    {
-        mainForm.SetPlayerName(currName.ToString());
-        for (var i = 0; i < currName.Length; i++)
-        {
-            currNameRaw[i] = rawEnChar.FirstOrDefault(x => x.Value == currName[i]).Key;
-        }
-
-        mainForm.SetPlayerNameRaw(currNameRaw);
-        mainForm.UpdatePlayerName();
-    }
-
     private void MoveCursor(int step)
     {
         charPos = (charPos + step + currName.Length) % currName.Length;
@@ -282,10 +266,5 @@ public partial class NameChangingFormEn : NameEditorForm
 
     private void kbdEnEnd_Click(object sender, EventArgs e) => ApplyName();
 
-    private void ApplyName()
-    {
-        UpdatePlayerName();
-        DialogResult = DialogResult.OK;
-        Close();
-    }
+    private void ApplyName() => ApplyNameToSlot(mainForm, currName);
 }

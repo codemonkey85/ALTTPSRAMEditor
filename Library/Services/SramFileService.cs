@@ -5,50 +5,59 @@ namespace Library.Services;
 /// </summary>
 public class SramFileService
 {
-    private const int SrmSize = 0x2000;
+    public const int MaximumFileSize = srm_randomizer_size_2;
+
+    private const string UnsupportedSizeOrPadding = "Invalid SRAM file. Randomizer saves are not supported.";
 
     /// <summary>
     /// Loads and validates an SRAM file
     /// </summary>
-    public FileLoadResult LoadSramFile(string filePath)
+    public SramDataLoadResult LoadSramFile(string filePath)
     {
         try
         {
-            if (!File.Exists(filePath))
+            using var stream = File.OpenRead(filePath);
+            var length = stream.Length;
+            if (length > MaximumFileSize)
             {
-                return new FileLoadResult(false, ErrorMessage: "File does not exist.");
+                return new SramLoadError(UnsupportedSizeOrPadding);
             }
 
-            var bytes = File.ReadAllBytes(filePath);
+            var bytes = new byte[(int)length];
+            stream.ReadExactly(bytes);
             return LoadSramData(bytes);
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return new SramLoadError("File does not exist.");
         }
         catch (IOException ex)
         {
-            return new FileLoadResult(false, ErrorMessage: $"File reading conflict: {ex.Message}");
+            return new SramLoadError($"File reading conflict: {ex.Message}");
         }
-        catch (Exception ex)
+        catch (Exception ex) when (ex is ArgumentException or NotSupportedException or UnauthorizedAccessException)
         {
-            return new FileLoadResult(false, ErrorMessage: $"The file could not be read: {ex.Message}");
+            return new SramLoadError($"The file could not be read: {ex.Message}");
         }
     }
 
     /// <summary>
     /// Loads and validates SRAM data from an in-memory buffer
     /// </summary>
-    public FileLoadResult LoadSramData(byte[] data)
+    public SramDataLoadResult LoadSramData(byte[] data)
     {
-        if (data.Length == 0)
+        if (data.Length < srm_size)
         {
-            return new FileLoadResult(false, ErrorMessage: "Invalid SRAM File.");
+            return new SramLoadError("Invalid SRAM file.");
         }
 
-        var fileSize = data.LongLength;
-        return fileSize switch
+        // Some emulators pad standard SRAM. Accept up to 32 KiB only if the extra bytes are all zero.
+        if (data.Length > MaximumFileSize || data.AsSpan(srm_size).ContainsAnyExcept((byte)0))
         {
-            SrmSize => new FileLoadResult(true, data, FileSize: fileSize),
-            > SrmSize => ValidateLargerFile(data, fileSize),
-            _ => new FileLoadResult(false, ErrorMessage: "Invalid SRAM File.")
-        };
+            return new SramLoadError(UnsupportedSizeOrPadding);
+        }
+
+        return new ValidatedSramData(data);
     }
 
     /// <summary>
@@ -70,33 +79,6 @@ public class SramFileService
             return new FileSaveResult(false, $"Could not save file: {ex.Message}");
         }
     }
-
-    private static FileLoadResult ValidateLargerFile(byte[] bytes, long fileSize)
-    {
-        if (fileSize > 0x8000)
-        {
-            return new FileLoadResult(false,
-                ErrorMessage: "Invalid SRAM File. (Randomizer saves aren't supported. Maybe one day...?)");
-        }
-
-        for (var i = 0x2000; i < 0x8000; i++)
-        {
-            if (bytes[i] != 0x0)
-            {
-                return new FileLoadResult(false,
-                    ErrorMessage: "Invalid SRAM File. (Randomizer saves aren't supported. Maybe one day...?)");
-            }
-        }
-
-        return new FileLoadResult(true, bytes, FileSize: fileSize);
-    }
-
-    public record FileLoadResult(
-        bool Success,
-        byte[]? Data = null,
-        string? ErrorMessage = null,
-        // ReSharper disable once NotAccessedPositionalProperty.Global
-        long? FileSize = null);
 
     public record FileSaveResult(
         bool Success,

@@ -52,7 +52,6 @@ public partial class MainForm : Form
 
         // Subscribe to service events
         _gameService.SaveSlotChanged += OnSaveSlotChanged;
-        _gameService.SramLoaded += OnSramLoaded;
     }
 
     public TextCharacterData TextCharacterData { get; }
@@ -63,12 +62,6 @@ public partial class MainForm : Form
         UpdatePlayerName();
         UpdateAllConfigurables(e.SaveSlot);
         UpdatePasteButton();
-    }
-
-    private void OnSramLoaded(object? sender, SramLoadedEventArgs e)
-    {
-        saveRegion = e.Region;
-        Console.WriteLine($" - {e.Region} Save Detected");
     }
 
     private SaveSlot GetSaveSlot() => _gameService.GetCurrentSaveSlot();
@@ -96,17 +89,22 @@ public partial class MainForm : Form
 
     private void LoadSramFile(string path)
     {
-        var (success, message, region) = _gameService.OpenFile(path, TextCharacterData);
-
-        if (!success)
+        switch (_gameService.OpenFile(path, TextCharacterData))
         {
-            MessageBox.Show(this, message, "Could not open SRAM", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            helperText.Text = message;
-            return;
+            case LoadedSram loaded:
+                ApplyLoadedSram(loaded);
+                break;
+            case SramLoadError error:
+                helperText.Text = error.Message;
+                MessageBox.Show(this, error.Message, "Could not open SRAM", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                break;
         }
+    }
 
-        helperText.Text = message;
-        saveRegion = region!.Value;
+    private void ApplyLoadedSram(LoadedSram loaded)
+    {
+        helperText.Text = loaded.Message;
+        saveRegion = loaded.Region;
         copiedSlot = null;
         buttonOpenSram.Visible = false;
         saveCTRLSToolStripMenuItem.Enabled = true;
@@ -223,9 +221,16 @@ public partial class MainForm : Form
         helperText.Text = $"Erased slot {selFile}. Use File → Save SRAM to write it to disk.";
     }
 
-    public void SetPlayerName(string _str) => GetSaveSlot().SetPlayerName(_str);
+    public bool TrySetPlayerName(ReadOnlySpan<char> name, out string error)
+    {
+        if (!_gameService.TrySetPlayerName(name, out error))
+        {
+            return false;
+        }
 
-    public void SetPlayerNameRaw(ushort[] _newName) => GetSaveSlot().SetPlayerNameRaw(_newName);
+        UpdatePlayerName();
+        return true;
+    }
 
     public string GetPlayerName() => GetSaveSlot().GetPlayerName();
 
@@ -261,6 +266,7 @@ public partial class MainForm : Form
 
     private void UpdateAllConfigurables(SaveSlot? savslot)
     {
+        using var painting = this.SuspendPainting(LayoutSuspendTraversal.TargetAndDescendants);
         if (savslot is null || !savslot.SaveIsValid())
         {
             HideAllGroupBoxesExcept(groupItemDetails);

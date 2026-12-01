@@ -3,7 +3,6 @@
 // ReSharper disable once ClassNeverInstantiated.Global
 public partial class Home
 {
-    private const long MaxSrmSize = 0x8000;
 
     private string StatusMessage { get; set; } = string.Empty;
 
@@ -32,6 +31,8 @@ public partial class Home
     } = 1;
 
     private string PlayerName { get; set; } = string.Empty;
+
+    private int PlayerNameMaxLength => Library.Classes.TextCharacterData.GetPlayerNameLength(GameService.GetSaveRegion());
 
     private int Rupees { get; set; }
 
@@ -86,34 +87,37 @@ public partial class Home
     {
         base.OnInitialized();
         BuildInventoryStateGroups();
+        BuildInventorySlots();
+        BuildCollectibleSlots();
     }
 
     private async Task HandleFileSelected(InputFileChangeEventArgs args)
     {
         var file = args.File;
 
-        if (file.Size > MaxSrmSize)
+        if (file.Size > SramFileService.MaximumFileSize)
         {
-            StatusMessage = "Invalid SRAM File. (Randomizer saves aren't supported. Maybe one day...?)";
+            StatusMessage = "Invalid SRAM file. Randomizer saves are not supported.";
             return;
         }
 
-        await using var stream = file.OpenReadStream(MaxSrmSize);
+        await using var stream = file.OpenReadStream(SramFileService.MaximumFileSize);
         using var memoryStream = new MemoryStream();
         await stream.CopyToAsync(memoryStream);
         var data = memoryStream.ToArray();
 
-        var result = GameService.LoadSramData(data, TextCharacterData, file.Name);
-        if (!result.success)
+        switch (GameService.LoadSramData(data, TextCharacterData, file.Name))
         {
-            StatusMessage = result.message;
-            return;
+            case LoadedSram loaded:
+                CurrentRegion = loaded.Region;
+                StatusMessage = loaded.Message;
+                SelectedSlot = GameService.CurrentSlot;
+                LoadPlayerStats();
+                break;
+            case SramLoadError error:
+                StatusMessage = error.Message;
+                break;
         }
-
-        CurrentRegion = result.region;
-        StatusMessage = result.message;
-        SelectedSlot = GameService.CurrentSlot;
-        LoadPlayerStats();
     }
 
     private void LoadPlayerStats()
@@ -131,8 +135,6 @@ public partial class Home
         HeartPieces = stats.HeartPieces;
         Collectibles = GameService.GetCollectibleState();
         Bottles = GameService.GetBottleState();
-        BuildInventorySlots();
-        BuildCollectibleSlots();
     }
 
     private void BuildInventoryStateGroups() =>
@@ -196,8 +198,22 @@ public partial class Home
 
     private void ApplyPlayerName()
     {
-        GameService.SetPlayerName(PlayerName);
-        StatusMessage = "Updated player name.";
+        if (TryApplyPlayerName())
+        {
+            StatusMessage = "Updated player name.";
+        }
+    }
+
+    private bool TryApplyPlayerName()
+    {
+        if (!GameService.TrySetPlayerName(PlayerName.AsSpan(), out var error))
+        {
+            StatusMessage = error;
+            return false;
+        }
+
+        PlayerName = GameService.GetPlayerName();
+        return true;
     }
 
     private void ResetDeaths()
@@ -231,20 +247,32 @@ public partial class Home
 
     private async Task EraseFile()
     {
-        var confirm = await JsRuntime.InvokeAsync<bool>("confirm",
-            $"You are about to PERMANENTLY ERASE File {SelectedSlot}! Are you sure?");
-        if (!confirm)
+        var slot = SelectedSlot;
+        try
         {
+            if (!await JsRuntime.InvokeAsync<bool>("confirm",
+                    $"You are about to PERMANENTLY ERASE File {slot}! Are you sure?"))
+            {
+                return;
+            }
+        }
+        catch (JSException)
+        {
+            StatusMessage = $"Could not open the erase confirmation. File {slot} was not erased.";
             return;
         }
 
-        GameService.EraseFile(SelectedSlot);
-        StatusMessage = $"Erased File {SelectedSlot}.";
+        GameService.EraseFile(slot);
+        StatusMessage = $"Erased File {slot}.";
     }
 
     private void ApplyPlayerChanges()
     {
-        GameService.SetPlayerName(PlayerName);
+        if (!TryApplyPlayerName())
+        {
+            return;
+        }
+
         GameService.SetRupees(Rupees);
         GameService.SetHeartContainers(HeartContainers);
         GameService.SetMagic(CurrentMagic);
@@ -271,14 +299,20 @@ public partial class Home
             return;
         }
 
-        var data = GameService.GetSaveData();
-        var base64 = Convert.ToBase64String(data);
         var outputName = string.IsNullOrWhiteSpace(GameService.CurrentFilePath)
             ? "alttp.srm"
             : Path.GetFileName(GameService.CurrentFilePath);
 
-        await JsRuntime.InvokeVoidAsync("alttpSramEditor.downloadFile", outputName, base64);
-        StatusMessage = $"Prepared {outputName} for download.";
+        var data = GameService.GetSaveData();
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("alttpSramEditor.downloadFile", outputName, data);
+            StatusMessage = $"Prepared {outputName} for download.";
+        }
+        catch (JSException)
+        {
+            StatusMessage = $"Could not download {outputName}. Try again.";
+        }
     }
 
     private void BuildInventorySlots() =>
@@ -336,29 +370,32 @@ public partial class Home
     {
         PendantSlots =
         [
-            new CollectibleSlot("Pendant of Power", Constants.RedPendantAddress,
-                () => GetPendantImage(Constants.RedPendantAddress, "Red Pendant.png")),
-            new CollectibleSlot("Pendant of Wisdom", Constants.BluePendantAddress,
-                () => GetPendantImage(Constants.BluePendantAddress, "Blue Pendant.png")),
-            new CollectibleSlot("Pendant of Courage", Constants.GreenPendantAddress,
-                () => GetPendantImage(Constants.GreenPendantAddress, "Green Pendant.png"))
+            CreatePendantSlot("Pendant of Power", Constants.RedPendantAddress, "Red Pendant.png"),
+            CreatePendantSlot("Pendant of Wisdom", Constants.BluePendantAddress, "Blue Pendant.png"),
+            CreatePendantSlot("Pendant of Courage", Constants.GreenPendantAddress, "Green Pendant.png")
         ];
 
         CrystalSlots =
         [
-            new CollectibleSlot("Crystal 1", Constants.CrystalMMAddress, () => GetCrystalImage(Constants.CrystalMMAddress)),
-            new CollectibleSlot("Crystal 2", Constants.CrystalPoD, () => GetCrystalImage(Constants.CrystalPoD)),
-            new CollectibleSlot("Crystal 3", Constants.CrystalIPAddress, () => GetCrystalImage(Constants.CrystalIPAddress)),
-            new CollectibleSlot("Crystal 4", Constants.CrystalTRAddress, () => GetCrystalImage(Constants.CrystalTRAddress)),
-            new CollectibleSlot("Crystal 5", Constants.CrystalSPAddress, () => GetCrystalImage(Constants.CrystalSPAddress, true)),
-            new CollectibleSlot("Crystal 6", Constants.CrystalTTAddress, () => GetCrystalImage(Constants.CrystalTTAddress, true)),
-            new CollectibleSlot("Crystal 7", Constants.CrystalSWAddress, () => GetCrystalImage(Constants.CrystalSWAddress))
+            CreateCrystalSlot("Crystal 1", Constants.CrystalMMAddress),
+            CreateCrystalSlot("Crystal 2", Constants.CrystalPoD),
+            CreateCrystalSlot("Crystal 3", Constants.CrystalIPAddress),
+            CreateCrystalSlot("Crystal 4", Constants.CrystalTRAddress),
+            CreateCrystalSlot("Crystal 5", Constants.CrystalSPAddress, red: true),
+            CreateCrystalSlot("Crystal 6", Constants.CrystalTTAddress, red: true),
+            CreateCrystalSlot("Crystal 7", Constants.CrystalSWAddress)
         ];
     }
 
+    private CollectibleSlot CreatePendantSlot(string name, int bit, string fileName) =>
+        new(name, () => GetPendantImage(bit, fileName), () => TogglePendant(bit));
+
+    private CollectibleSlot CreateCrystalSlot(string name, int bit, bool red = false) =>
+        new(name, () => GetCrystalImage(bit, red), () => ToggleCrystal(bit));
+
     private static string GetResourceUrl(string fileName) => $"resources/{Uri.EscapeDataString(fileName)}";
 
-    private string GetFilenamePanelImage() => CurrentRegion == Enums.SaveRegion.JPN
+    private string GetFilenamePanelImage() => GameService.GetSaveRegion() == Enums.SaveRegion.JPN
         ? "filename_JP.png"
         : "filename_USA.png";
 
@@ -473,19 +510,9 @@ public partial class Home
         _ => GetResourceUrl("D Bottle.png")
     };
 
-    private void ToggleInventoryItem(InventorySlot slot)
-    {
-        slot.ToggleAction?.Invoke();
-        RefreshUiState();
-    }
-
     private int GetItemValue(int address) => GameService.GetItem(address);
 
-    private void SetItemValue(int address, int value)
-    {
-        GameService.SetItem(address, (byte)value);
-        RefreshUiState();
-    }
+    private void SetItemValue(int address, int value) => GameService.SetItem(address, (byte)value);
 
     private int GetBottleContents(int bottleNumber) => bottleNumber switch
     {
@@ -499,7 +526,7 @@ public partial class Home
     private void SetBottleContentsValue(int bottleNumber, int value)
     {
         GameService.SetBottleContents(bottleNumber, (byte)value);
-        RefreshUiState();
+        Bottles = GameService.GetBottleState();
     }
 
     private int Bottle1Value
@@ -526,25 +553,16 @@ public partial class Home
         set => SetBottleContentsValue(4, value);
     }
 
-    private void TogglePendant(CollectibleSlot slot)
+    private void TogglePendant(int bit)
     {
-        GameService.TogglePendant(slot.BitValue);
-        RefreshUiState();
-    }
-
-    private void ToggleCrystal(CollectibleSlot slot)
-    {
-        GameService.ToggleCrystal(slot.BitValue);
-        RefreshUiState();
-    }
-
-    private void RefreshUiState()
-    {
+        GameService.TogglePendant(bit);
         Collectibles = GameService.GetCollectibleState();
-        Bottles = GameService.GetBottleState();
-        BuildInventorySlots();
-        BuildCollectibleSlots();
-        StateHasChanged();
+    }
+
+    private void ToggleCrystal(int bit)
+    {
+        GameService.ToggleCrystal(bit);
+        Collectibles = GameService.GetCollectibleState();
     }
 
     private void ToggleBinaryItem(int address, int enabledValue) =>
@@ -565,13 +583,13 @@ public partial class Home
         var next = contents > 0
             ? (byte)0
             : (byte)Enums.BottleContents.EMPTY;
-        GameService.SetBottleContents(1, next);
+        SetBottleContentsValue(1, next);
     }
 
-    private void CycleItem(int address, params int[] values)
+    private void CycleItem(int address, params ReadOnlySpan<int> values)
     {
         var current = GameService.GetItem(address);
-        var index = Array.IndexOf(values, current);
+        var index = values.IndexOf(current);
         var nextIndex = index < 0
             ? 0
             : (index + 1) % values.Length;
@@ -649,7 +667,7 @@ public partial class Home
         return (value & 1 << bitNumber - 1) != 0;
     }
 
-    private record InventorySlot(string Name, Func<string> ImageSelector, Action? ToggleAction = null);
+    private record InventorySlot(string Name, Func<string> ImageSelector, Action ToggleAction);
 
     private record InventoryStateGroup(string Name, int Address, IReadOnlyList<InventoryStateOption> Options);
 
@@ -657,5 +675,5 @@ public partial class Home
 
     private record BottleOption(string Label, int Value);
 
-    private record CollectibleSlot(string Name, int BitValue, Func<string> ImageSelector);
+    private record CollectibleSlot(string Name, Func<string> ImageSelector, Action ToggleAction);
 }
