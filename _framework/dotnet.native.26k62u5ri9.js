@@ -4337,6 +4337,19 @@ join2:(l, r) => PATH.normalize(l + '/' + r),
   ;
   }
 
+  function _fd_sync(fd) {
+  try {
+  
+      var stream = SYSCALLS.getStreamFromFD(fd);
+      var rtn = stream.stream_ops?.fsync?.(stream);
+      return rtn;
+    } catch (e) {
+    if (typeof FS == 'undefined' || !(e.name === 'ErrnoError')) throw e;
+    return e.errno;
+  }
+  }
+  
+
   
   function _fd_write(fd, iov, iovcnt, pnum) {
   try {
@@ -5300,6 +5313,8 @@ var wasmImports = {
   fd_read: _fd_read,
   /** @export */
   fd_seek: _fd_seek,
+  /** @export */
+  fd_sync: _fd_sync,
   /** @export */
   fd_write: _fd_write,
   /** @export */
